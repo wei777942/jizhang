@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="記帳">
+  <meta name="theme-color" content="#F3E6C8">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="個人與家庭記帳，資料存在這支手機瀏覽器裡。">
+  <title>記帳</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <h1>記帳</h1>
+      <button type="button" class="btn-text" id="btn-settings">設定</button>
+    </header>
+
+    <button type="button" class="btn-add" id="btn-add">記一筆</button>
+
+    <main class="list" id="list" aria-live="polite"></main>
+
+    <footer class="summary" id="summary">
+      <h2>本月結餘</h2>
+      <div class="summary-rows">
+        <div class="summary-row">
+          <span>本月收入總額</span>
+          <span id="sum-income" class="income">$0</span>
+        </div>
+        <div class="summary-row">
+          <span>本月支出總額</span>
+          <span id="sum-expense" class="expense">$0</span>
+        </div>
+        <div class="summary-row total">
+          <span>結餘</span>
+          <span id="sum-balance">$0</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="sheet" id="sheet-entry" hidden>
+    <div class="sheet-backdrop" data-close="entry"></div>
+    <form class="sheet-panel" id="form-entry" autocomplete="off">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h2 id="entry-title">記一筆</h2>
+
+      <div class="toggle" role="group" aria-label="收入或支出">
+        <button type="button" class="toggle-btn" id="type-expense" aria-pressed="true">支出</button>
+        <button type="button" class="toggle-btn" id="type-income" aria-pressed="false">收入</button>
+      </div>
+
+      <label class="field">
+        <span>金額</span>
+        <input id="f-amount" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="請輸入金額">
+      </label>
+
+      <label class="field">
+        <span>分類</span>
+        <select id="f-category"></select>
+      </label>
+
+      <label class="field">
+        <span>備註<span class="optional">（可以不填）</span></span>
+        <input id="f-note" maxlength="80" enterkeyhint="next" placeholder="例如：午餐">
+      </label>
+
+      <label class="field">
+        <span>日期</span>
+        <input id="f-date" type="date" required>
+      </label>
+
+      <p class="form-error" id="form-error" hidden></p>
+
+      <div class="sheet-actions">
+        <button type="submit" class="btn-primary" id="btn-save">儲存</button>
+        <button type="button" class="btn-secondary" id="btn-cancel">取消</button>
+        <button type="button" class="btn-danger" id="btn-delete" hidden>刪除</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="sheet" id="sheet-settings" hidden>
+    <div class="sheet-backdrop" data-close="settings"></div>
+    <div class="sheet-panel">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h2>設定</h2>
+      <p class="hint">新增自己的分類，之後記一筆時就能選到。</p>
+      <ul class="cat-list" id="cat-list"></ul>
+      <form class="add-cat" id="form-category">
+        <label class="field">
+          <span>新分類名稱</span>
+          <input id="f-new-cat" maxlength="16" placeholder="例如：醫療" autocomplete="off">
+        </label>
+        <p class="form-error" id="cat-error" hidden></p>
+        <button type="submit" class="btn-primary">新增分類</button>
+      </form>
+      <button type="button" class="btn-secondary" id="btn-settings-close">完成</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheet-confirm" hidden>
+    <div class="sheet-backdrop" data-close="confirm"></div>
+    <div class="sheet-panel confirm-panel">
+      <h2>刪除這筆紀錄？</h2>
+      <p class="hint">刪除後就沒有了。</p>
+      <div class="sheet-actions">
+        <button type="button" class="btn-danger" id="btn-confirm-delete">刪除</button>
+        <button type="button" class="btn-secondary" id="btn-confirm-cancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

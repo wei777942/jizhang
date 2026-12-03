@@ -1,0 +1,26 @@
+{
+  "name": "記帳",
+  "short_name": "記帳",
+  "description": "個人與家庭記帳，資料存在這支手機瀏覽器裡。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3E6C8",
+  "theme_color": "#F3E6C8",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
