@@ -1,10 +1,12 @@
 'use strict';
 
-const CACHE = 'jizhang-v2-1';
+const CACHE = 'jizhang-v2-2';
 const ASSETS = [
   './',
   './index.html',
   './app.js',
+  './invoice.js',
+  './vendor/jsQR.js',
   './styles.css',
   './manifest.webmanifest',
   './icon-192.png',

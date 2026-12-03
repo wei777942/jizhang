@@ -23,7 +23,11 @@
       <button type="button" class="btn-text" id="btn-settings">設定</button>
     </header>
 
-    <button type="button" class="btn-add" id="btn-add">記一筆</button>
+    <div class="btn-row">
+      <button type="button" class="btn-add" id="btn-add">記一筆</button>
+      <button type="button" class="btn-add" id="btn-scan">拍發票</button>
+    </div>
+    <input type="file" id="f-invoice" accept="image/*" hidden>
 
     <main class="list" id="list" aria-live="polite"></main>
 
@@ -51,6 +55,7 @@
     <form class="sheet-panel" id="form-entry" autocomplete="off">
       <div class="sheet-handle" aria-hidden="true"></div>
       <h2 id="entry-title">記一筆</h2>
+      <p class="scan-hint" id="scan-hint" hidden></p>
 
       <div class="toggle" role="group" aria-label="收入或支出">
         <button type="button" class="toggle-btn" id="type-expense" aria-pressed="true">支出</button>
@@ -118,6 +123,12 @@
     </div>
   </div>
 
+  <div class="scan-busy" id="scan-busy" hidden>
+    <p>正在辨識發票…</p>
+  </div>
+
+  <script src="vendor/jsQR.js"></script>
+  <script src="invoice.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

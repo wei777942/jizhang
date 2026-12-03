@@ -30,6 +30,9 @@ const ui = {
   catForm: $('form-category'),
   newCat: $('f-new-cat'),
   catError: $('cat-error'),
+  scanHint: $('scan-hint'),
+  scanBusy: $('scan-busy'),
+  invoiceInput: $('f-invoice'),
 };
 
 let state = loadState();
@@ -225,6 +228,7 @@ function openNewEntry() {
   ui.note.value = '';
   ui.date.value = taipeiDateISO();
   showError(ui.error, '');
+  showScanHint('');
   openSheet(ui.sheetEntry);
   setTimeout(() => ui.amount.focus(), 50);
 }
@@ -241,12 +245,62 @@ function openEditEntry(id) {
   ui.note.value = entry.note || '';
   ui.date.value = entry.date;
   showError(ui.error, '');
+  showScanHint('');
   openSheet(ui.sheetEntry);
 }
 
 function closeEntry() {
   closeSheet(ui.sheetEntry);
   editingId = null;
+  showScanHint('');
+}
+
+function showScanHint(msg) {
+  if (!msg) {
+    ui.scanHint.hidden = true;
+    ui.scanHint.textContent = '';
+    return;
+  }
+  ui.scanHint.hidden = false;
+  ui.scanHint.textContent = msg;
+}
+
+function openInvoiceEntry(parsed) {
+  editingId = null;
+  ui.title.textContent = '記一筆';
+  ui.btnDelete.hidden = true;
+  setEntryType('expense');
+  ui.amount.value = parsed && parsed.amount != null ? String(parsed.amount) : '';
+  renderCategorySelect('其他');
+  ui.note.value = '';
+  ui.date.value = parsed && parsed.date ? parsed.date : '';
+  showError(ui.error, '');
+  showScanHint(parsed && parsed.hint ? parsed.hint : '');
+  openSheet(ui.sheetEntry);
+  if (!ui.amount.value) setTimeout(() => ui.amount.focus(), 50);
+}
+
+async function onInvoicePicked(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  ui.scanBusy.hidden = false;
+  try {
+    const parsed = await InvoiceQR.decodeFile(file);
+    if (parsed) {
+      openInvoiceEntry(parsed);
+    } else {
+      openInvoiceEntry({
+        hint: '沒有讀到發票上的 QR Code，請自行填寫金額和日期。',
+      });
+    }
+  } catch {
+    openInvoiceEntry({
+      hint: '沒有讀到發票上的 QR Code，請自行填寫金額和日期。',
+    });
+  } finally {
+    ui.scanBusy.hidden = true;
+  }
 }
 
 function saveEntry(ev) {
@@ -348,6 +402,11 @@ ui.list.addEventListener('click', (ev) => {
 });
 
 $('btn-add').addEventListener('click', openNewEntry);
+$('btn-scan').addEventListener('click', () => {
+  ui.invoiceInput.value = '';
+  ui.invoiceInput.click();
+});
+ui.invoiceInput.addEventListener('change', onInvoicePicked);
 $('btn-settings').addEventListener('click', openSettings);
 $('btn-settings-close').addEventListener('click', () => closeSheet(ui.sheetSettings));
 ui.form.addEventListener('submit', saveEntry);
